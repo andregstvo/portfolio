@@ -1,20 +1,235 @@
-// Aguarda o carregamento total do DOM
-document.addEventListener("DOMContentLoaded", () => {
-    
-    // Seleciona todos os cards de habilidade
-    const cardsHabilidade = document.querySelectorAll(".card-skill");
+/* Configurações Globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
 
-    // Adiciona o evento de clique para cada card
-    cardsHabilidade.forEach(card => {
-        card.addEventListener("click", () => {
-            // Pega o nome da tecnologia guardada no atributo 'data-skill'
-            const tecnologia = card.getAttribute("data-skill");
-            
-            // Exibe a mensagem de feedback interativa
-            alert(`Você clicou em ${tecnologia}! Estou utilizando esta tecnologia neste projeto avaliativo.`);
-        });
-    });
+body {
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+}
 
-    // Log para confirmar que o script rodou corretamente no navegador
-    console.log("Portfólio carregado com sucesso! JavaScript ativado.");
-});
+/* Cabeçalho */
+header {
+    background-color: #1a1a2e;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e94560;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #e94560;
+}
+
+/* Seções Genéricas */
+.section-padding {
+    padding: 60px 10%;
+}
+
+.bg-alt {
+    background-color: #eef2f3;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 2rem;
+    color: #1a1a2e;
+    position: relative;
+}
+
+h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: #e94560;
+    margin: 10px auto 0 auto;
+    border-radius: 2px;
+}
+
+.container-texto {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.container-texto p {
+    margin-bottom: 15px;
+}
+
+.margin-top {
+    margin-top: 30px;
+}
+
+/* 1. Página Inicial */
+.section-home {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 10%;
+}
+
+.avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #e94560;
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+.section-home h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.section-home h2 {
+    font-size: 1.5rem;
+    color: #e94560;
+    margin-bottom: 20px;
+}
+
+.section-home h2::after {
+    display: none;
+}
+
+.apresentacao {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* 3. Habilidades (Cards Interativos) */
+.grid-habilidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card-skill {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card-skill:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(233, 69, 96, 0.2);
+    border: 1px solid #e94560;
+}
+
+/* 4. Projetos */
+.grid-projetos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.card-projeto {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-projeto h3 {
+    margin-bottom: 15px;
+    color: #1a1a2e;
+}
+
+.card-projeto p {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.btn-github {
+    display: inline-block;
+    background-color: #1a1a2e;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: background 0.3s;
+    margin-top: auto;
+}
+
+.btn-github:hover {
+    background-color: #e94560;
+}
+
+/* Rodapé */
+footer {
+    background-color: #1a1a2e;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+/* Responsividade Básica */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav ul li {
+        margin: 0 10px;
+    }
+    .section-home h1 {
+        font-size: 2rem;
+    }
+}
