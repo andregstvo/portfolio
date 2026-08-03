@@ -1,25 +1,20 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lucas Lacerda | Developer HUD</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body>
+// Aguarda o carregamento total do DOM
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // Seleciona todos os cards de habilidade
+    const cardsHabilidade = document.querySelectorAll(".card-skill");
 
-    <!-- Fundo Interativo -->
-    <canvas id="grid-canvas"></canvas>
+    // Adiciona o evento de clique para cada card
+    cardsHabilidade.forEach(card => {
+        card.addEventListener("click", () => {
+            // Pega o nome da tecnologia guardada no atributo 'data-skill'
+            const tecnologia = card.getAttribute("data-skill");
+            
+            // Exibe a mensagem de feedback interativa
+            alert(`Você clicou em ${tecnologia}! Estou utilizando esta tecnologia neste projeto avaliativo.`);
+        });
+    });
 
-    <div class="hud-container">
-
-        <!-- Header Futurista -->
-        <header class="hud-card hero">
-            <div class="status-badge"><span class="pulse-dot"></span> ONLINE / DISPONÍVEL</div>
-            <div class="profile-avatar">
-                <!-- Puxa automaticamente a foto do seu GitHub -->
-                <img src="https://github.com/lucaslacerdagoncalves-ops.png" alt="Lucas Lacerda">
-            </div>
-            <h1 class="glitch-text">Lucas Lacerda Gonçalves</h1>
-            <p class="subtitle">&lt;Desenvolvedor Web & Criador de Expe
+    // Log para confirmar que o script rodou corretamente no navegador
+    console.log("Portfólio carregado com sucesso! JavaScript ativado.");
+});
