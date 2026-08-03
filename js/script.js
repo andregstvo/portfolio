@@ -1,15 +1,20 @@
-// Rolagem suave para os links do menu de navegação
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        
-        if (targetElement) {
-            targetElement.scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
+// Aguarda o carregamento total do DOM
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // Seleciona todos os cards de habilidade
+    const cardsHabilidade = document.querySelectorAll(".card-skill");
+
+    // Adiciona o evento de clique para cada card
+    cardsHabilidade.forEach(card => {
+        card.addEventListener("click", () => {
+            // Pega o nome da tecnologia guardada no atributo 'data-skill'
+            const tecnologia = card.getAttribute("data-skill");
+            
+            // Exibe a mensagem de feedback interativa
+            alert(`Você clicou em ${tecnologia}! Estou utilizando esta tecnologia neste projeto avaliativo.`);
+        });
     });
+
+    // Log para confirmar que o script rodou corretamente no navegador
+    console.log("Portfólio carregado com sucesso! JavaScript ativado.");
 });
